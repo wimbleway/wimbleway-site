@@ -219,7 +219,7 @@ a{color:var(--teal)}img{max-width:100%;height:auto}.wrap{max-width:1180px;margin
 <section class="band friends" id="friends">
   <div class="wrap">
     <div class="head rv"><h2>Meet the friends</h2>
-      <p class="hint"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Tap a friend to say hi</p></div>
+      <p class="hint"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Tap a friend to hear them say hi</p></div>
     <div class="grid">
       <article class="f rv" data-snd="finn" style="--c:#e8731c;--cd:light-dark(#b4500a,#ffa25c);--tg:#b4500a">
         <span class="say">Come on, this way!</span>
@@ -317,6 +317,7 @@ const buf={};let on=false,ctx=null,loading=null;
 try{on=localStorage.getItem('ww-sound')==='on'}catch(e){}
 function ensure(){
   if(ctx){if(ctx.state==='suspended')ctx.resume().catch(()=>{});return true}
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
   try{ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return false}
   loading=Promise.all(Object.entries(files).map(([k,u])=>fetch(u).then(r=>r.arrayBuffer()).then(a=>new Promise((ok,no)=>ctx.decodeAudioData(a,ok,no))).then(b=>{buf[k]=b}).catch(()=>{})));
   return true}
@@ -334,6 +335,8 @@ function play(name,vol){
   if(!on||!ensure())return;
   const b=buf[name];
   try{if(b){const s=ctx.createBufferSource(),g=ctx.createGain();g.gain.value=vol||.8;s.buffer=b;s.connect(g).connect(ctx.destination);s.start()}else if(synth[name])synth[name]()}catch(e){}}
+function soundOnFromTap(){if(!on){setSnd(true,true);toast('Sound on · tap the speaker to turn it off')}}
+function playReady(name,vol){if(!on||!ensure())return;if(buf[name]||!files[name]){play(name,vol);return}Promise.race([loading,new Promise(r=>setTimeout(r,800))]).then(()=>play(name,vol))}
 const sb=$('#snd');
 function setSnd(v,save){on=v;sb.setAttribute('aria-pressed',String(v));sb.querySelector('.lbl').textContent=v?'Sound on':'Sound off';document.documentElement.classList.toggle('snd',v);if(save){try{localStorage.setItem('ww-sound',v?'on':'off')}catch(e){}}}
 setSnd(on,false);
@@ -362,11 +365,11 @@ if(!calm){
 }
 
 /* ---------- sign easter egg ---------- */
-$('#sign').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();burst(e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2,['#f4b41a','#ffd970','#5cc9c4','#ffffff'],14,true);play('wonder',.9)});
+$('#sign').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();burst(e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2,['#f4b41a','#ffd970','#5cc9c4','#ffffff'],14,true);soundOnFromTap();playReady('wonder',.9)});
 
 /* ---------- friends say hi ---------- */
 $$('.f .pic').forEach(b=>b.addEventListener('click',()=>{
-  const f=b.closest('.f');f.classList.remove('hi');void f.offsetWidth;f.classList.add('hi');play(f.dataset.snd,.85);
+  const f=b.closest('.f');f.classList.remove('hi');void f.offsetWidth;f.classList.add('hi');soundOnFromTap();playReady(f.dataset.snd,.9);
   const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.35,[getComputedStyle(f).getPropertyValue('--c').trim()||'#f4b41a','#ffffff','#f4b41a'],9,true)}));
 
 /* ---------- link sounds ---------- */
