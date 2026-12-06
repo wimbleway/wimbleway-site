@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wimbleway — Little friends. Big discoveries.</title>
+<meta name="description" content="Wimbleway is a gentle animated world for children aged 4 to 7. Meet Finn, Bumble, Lumi and Toto in short, funny adventures with real-world discoveries.">
+<meta property="og:title" content="Wimbleway — Little friends. Big discoveries.">
+<meta property="og:description" content="Gentle animated adventures for kids aged 4–7 with Finn, Bumble, Lumi and Toto. New Short: Bumble Meets His Shadow!">
+<meta property="og:image" content="https://wimbleway.com/img/og.jpg">
+<meta property="og:url" content="https://wimbleway.com/">
+<meta name="theme-color" content="#f4b41a">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preload" as="image" href="img/hero-800.webp" imagesrcset="img/hero-800.webp 800w, img/hero-1400.webp 1400w, img/hero-2000.webp 2000w" imagesizes="100vw">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* VOICE: warm storybook studio, gentle and playful, trusted by parents
+   IDEA: a sunny morning in Wimbleway Woods: bubbles drift, the sun moves shadows, friends say hi when tapped
+   PICTURE: the Woods banner with all four friends, soap bubbles you can pop, soft light rays
+   COLOUR+TYPE: honey gold, bark brown, compass teal on cream; rounded system type (no third-party fonts, keeps the no-tracking promise)
+   LAYOUT: sticky bar, hero, sign intro, new Short + all Shorts, friends 2-up on phones, grown-ups, footer */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fff7e8,#1b130d);--ink:light-dark(#4a2a12,#fbecd3);--soft:light-dark(#7a5536,#d9bf9c);
+ --honey:#f4b41a;--honey-d:light-dark(#b37a00,#ffc94a);--teal:light-dark(#146564,#5cc9c4);--band:light-dark(#fde6b0,#24180f);
+ --card:light-dark(#ffffff,#33241a);--line:light-dark(#f0dfc2,#3d2b1d);--wood:light-dark(#8a5428,#6b3f1d);--red:#e0352a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-rounded,"SF Pro Rounded","Nunito","Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-weight:800;line-height:1.08;text-wrap:balance;margin:0}h2{font-size:clamp(30px,4.4vw,46px)}
+a{color:var(--teal)}img{max-width:100%;height:auto}.wrap{max-width:1180px;margin:0 auto}.band{padding:clamp(40px,6vw,88px) max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font:inherit;font-weight:800;font-size:17px;text-decoration:none;border:0;cursor:pointer;transition:transform .18s cubic-bezier(.3,1.6,.5,1),box-shadow .18s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px)}.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.btn.yt{background:var(--red);color:#fff;box-shadow:0 6px 0 #9c2018}.btn.yt:active{box-shadow:0 2px 0 #9c2018}
+.btn.ghost{background:var(--card);color:var(--ink);box-shadow:0 6px 0 var(--line)}.btn.ghost:active{box-shadow:0 2px 0 var(--line)}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:8px max(4vw,14px);background:light-dark(rgba(255,247,232,.86),rgba(27,19,13,.86));backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);border-bottom:1px solid var(--line)}
+.bar .home{display:flex;margin-right:auto;border-radius:12px}.bar .home img{display:block;height:44px;width:auto}
+.bar nav{display:flex;gap:2px}.bar nav a{color:var(--ink);text-decoration:none;font-weight:800;font-size:15px;padding:10px 14px;border-radius:999px;transition:background .2s}
+.bar nav a:hover{background:var(--line)}
+.ib{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;justify-content:center;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none}
+.ib svg{flex:none}.ib .off{display:block}.ib .on{display:none}.snd .ib .off{display:none}.snd .ib .on{display:block}.snd #snd{border-color:var(--honey);background:light-dark(#fff1c9,#3a2a12)}
+.bar .yt2{background:var(--red);border-color:var(--red);color:#fff}
+@media(max-width:760px){.bar nav{display:none}}@media(max-width:420px){.ib .lbl{display:none}.ib{padding:0 10px}.bar .home img{height:38px}}
+</style>
+<header class="bar">
+  <a class="home" href="#top" aria-label="Wimbleway home"><img src="img/logo-240.webp" srcset="img/logo-240.webp 1x, img/logo-480.webp 2x" width="240" height="80" alt="Wimbleway"></a>
+  <nav aria-label="Sections"><a href="#shorts">Shorts</a><a href="#friends">Friends</a><a href="#grown-ups">Grown-ups</a></nav>
+  <button class="ib" id="snd" type="button" aria-pressed="false" title="Turn sound effects on or off">
+    <svg class="off" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6m0-6l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <svg class="on" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    <span class="lbl">Sound off</span></button>
+  <a class="ib yt2" href="https://www.youtube.com/@Wimbleway" aria-label="Wimbleway on YouTube"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg><span class="lbl">YouTube</span></a>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;background:#2c1a0c;isolation:isolate}
+.hero>img{display:block;width:100%;height:min(86vh,56.25vw);object-fit:cover;object-position:center 42%;animation:kb 16s cubic-bezier(.2,.6,.3,1) both}
+@keyframes kb{from{transform:scale(1.09)}to{transform:scale(1)}}
+.rays{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,236,170,.32) 40%,transparent 48%,rgba(255,236,170,.2) 56%,transparent 64%);mix-blend-mode:screen;animation:rays 9s ease-in-out infinite alternate}
+@keyframes rays{from{opacity:.35;transform:translateX(-4%)}to{opacity:.9;transform:translateX(4%)}}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:18%;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.bubbles{position:absolute;inset:0;z-index:1}
+.bub{position:absolute;top:105%;left:var(--x);width:var(--s);aspect-ratio:1;padding:0;border:0;background:none;cursor:pointer;animation:rise var(--t) linear var(--w) infinite;touch-action:manipulation}
+.bub i{position:absolute;inset:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 7%,transparent 17%),radial-gradient(circle,transparent 56%,rgba(170,225,255,.35) 66%,rgba(255,170,225,.45) 74%,rgba(255,240,150,.55) 81%,transparent 86%);box-shadow:inset 0 0 12px rgba(255,255,255,.35);animation:wob 2.6s ease-in-out infinite alternate}
+.bub.pop i{animation:none;transform:scale(1.5);opacity:0;transition:transform .22s ease-out,opacity .22s}
+@keyframes rise{0%{top:105%;transform:translateX(0)}50%{transform:translateX(26px)}100%{top:-22%;transform:translateX(-10px)}}
+@keyframes wob{to{transform:scale(1.07,.94)}}
+@media(max-width:700px){.hero>img{height:auto;aspect-ratio:2000/1116}}
+</style>
+<div class="hero" id="top">
+  <img src="img/hero-800.webp" srcset="img/hero-800.webp 800w, img/hero-1400.webp 1400w, img/hero-2000.webp 2000w" sizes="100vw" width="2000" height="1116" fetchpriority="high" alt="Finn the fox, Bumble the bear, Lumi the rabbit and Toto the turtle in a sunny meadow in Wimbleway Woods, around the Wimbleway sign: Little friends. Big discoveries.">
+  <div class="rays"></div>
+  <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+</div>
+
+<style>
+.intro{text-align:center;padding-top:0;position:relative;z-index:2}
+.sign{display:inline-block;margin-top:clamp(-46px,-4vw,-22px);background:var(--wood);color:#fff4dc;padding:14px 30px 16px;border-radius:18px;box-shadow:0 8px 0 light-dark(#5e3615,#3e230f),0 14px 30px rgba(60,30,5,.25);font-size:clamp(28px,5.5vw,56px);font-weight:900;cursor:pointer;user-select:none;animation:wig 5s ease-in-out infinite;transform:rotate(-1.5deg)}
+.sign b{color:var(--honey)}
+@keyframes wig{0%,90%,100%{transform:rotate(-1.5deg)}93%{transform:rotate(1.5deg)}96%{transform:rotate(-3deg)}}
+.intro p{max-width:640px;margin:26px auto 24px;font-size:clamp(17px,2vw,20px);color:var(--soft)}
+.cta{display:flex;gap:14px 16px;justify-content:center;flex-wrap:wrap}
+.newpill{display:inline-flex;align-items:center;gap:8px}.newpill em{font-style:normal;background:var(--honey);color:#4a2a12;font-size:13px;padding:2px 9px;border-radius:999px}
+</style>
+<section class="band intro">
+  <h1 class="sign" id="sign" title="Tap me!">Ready, steady, <b>WONDER!</b></h1>
+  <p>Wimbleway is a cozy animated world for children aged 4 to 7. Four little friends explore Wimbleway Woods in short, funny stories, and every adventure ends with a real discovery about the world.</p>
+  <div class="cta">
+    <a class="btn yt" href="https://www.youtube.com/@Wimbleway" data-click>
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>
+      Watch on YouTube</a>
+    <a class="btn ghost newpill" href="#shorts"><em>New</em> <span id="ctaTitle">Bumble Meets His Shadow!</span></a>
+  </div>
+</section>
+
+<style>
+.shorts{position:relative;background:var(--band);margin-top:44px}
+.wave{position:absolute;left:0;top:-43px;width:100%;height:44px;color:var(--band);display:block}
+.feat{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-areas:"ph hd" "ph bd";column-gap:clamp(28px,5vw,72px);row-gap:0}
+.phone-col{grid-area:ph;align-self:center}.fh{grid-area:hd;align-self:end}.ft{grid-area:bd;align-self:start}
+.phone{display:block;position:relative;width:min(300px,100%);margin:0 auto;border-radius:34px;padding:9px;background:#2c1a0c;box-shadow:0 18px 40px rgba(60,30,5,.28);text-decoration:none;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.phone:hover{transform:rotate(-1.5deg) scale(1.02)}
+.phone img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:26px}
+.phone::after{content:"";position:absolute;left:12%;right:12%;bottom:-30px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,30,5,.38),transparent);z-index:-1;animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{from{transform:translateX(-18px) skewX(-25deg) scaleX(1.05)}to{transform:translateX(18px) skewX(25deg) scaleX(.95)}}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play span{position:relative;width:78px;height:78px;border-radius:50%;background:rgba(224,53,42,.94);display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:transform .2s}
+.play span::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid rgba(255,255,255,.8);animation:ring 2.6s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(1.6);opacity:0}}
+.phone:hover .play span{transform:scale(1.1)}
+.eyebrow{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--teal);font-size:16px;margin:0 0 10px}
+.eyebrow svg{animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}
+.ft p{color:var(--soft);font-size:18px;max-width:50ch;margin:14px 0 0}
+.fact{display:flex;gap:14px;align-items:flex-start;margin-top:22px;padding:16px 18px;border-radius:20px;background:var(--card);box-shadow:0 6px 0 var(--line);max-width:52ch}
+.fact b{display:block;color:var(--teal);font-size:16px}.fact span{font-size:16px;color:var(--soft)}.fact svg{flex:none;margin-top:2px}
+.ft .cta{justify-content:flex-start;margin-top:26px}
+@media(max-width:720px){.feat{grid-template-columns:minmax(0,1fr);grid-template-areas:"hd" "ph" "bd"}.phone{width:min(220px,58vw)}.phone-col{margin:22px 0 14px}}
+</style>
+<section class="band shorts" id="shorts">
+  <svg class="wave" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 30C180 6 320 4 480 18s300 30 480 14 340-30 480-12v4V44H0z"/></svg>
+  <div class="wrap">
+    <div class="feat">
+      <div class="phone-col rv">
+        <a class="phone" id="fLink" href="https://youtube.com/shorts/5vnuXYzf8vI" aria-label="Watch Bumble Meets His Shadow on YouTube" data-click>
+          <img id="fImg" src="img/short2-360.webp" srcset="img/short2-360.webp 360w, img/short2-720.webp 720w" sizes="(max-width:720px) 230px, 300px" width="720" height="1280" alt="Bumble the bear jumping for joy on a sunny path, his shadow jumping with him">
+          <span class="play"><span><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M8 5v14l11-7z"/></svg></span></span>
+        </a>
+      </div>
+      <div class="fh rv" style="--d:.05s">
+        <p class="eyebrow"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="var(--honey)"/><g stroke="var(--honey)" stroke-width="2.2" stroke-linecap="round"><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></svg><span id="fEye">New Short · Out now</span></p>
+        <h2 id="fTitle">Bumble Meets His Shadow!</h2>
+      </div>
+      <div class="ft rv" style="--d:.1s">
+        <p id="fText">Bumble spots someone copying every move he makes… it's his shadow! He tiptoes, runs and hides, but when a cloud covers the sun, his new friend disappears. Then the sun comes back, and so does his shadow. Time to dance!</p>
+        <div class="fact"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="10" r="6.5" fill="none" stroke="var(--teal)" stroke-width="2.2"/><path d="M15.8 14.8l5 5" stroke="var(--teal)" stroke-width="2.6" stroke-linecap="round"/></svg>
+          <div><b>Did you know?</b><span id="fFact">A shadow appears when something blocks the light. When a cloud covers the sun, there's less direct sunlight, so shadows fade away.</span></div></div>
+        <div class="cta">
+          <a class="btn yt" id="fBtn" href="https://youtube.com/shorts/5vnuXYzf8vI" data-click>Watch the Short</a>
+          <a class="btn ghost" href="https://www.youtube.com/@Wimbleway/shorts" data-click>All Shorts</a>
+        </div>
+      </div>
+    </div>
+
+<style>
+.allh{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:clamp(48px,7vw,84px) 0 18px}
+.allh h3{font-size:clamp(24px,3vw,32px)}
+.arrows{display:none;gap:8px}.arrows button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.2vw,26px)}
+.ep.more{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;background:linear-gradient(160deg,#f7c64a,#f0a316);color:#4a2a12;box-shadow:0 7px 0 light-dark(#c98a00,#5e3a08)}
+.ep.more .yc{width:72px;height:72px;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 6px 0 #9c2018;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.ep.more:hover .yc{transform:scale(1.1) rotate(-6deg)}.ep.more h4{margin:4px 10px 0}.ep.more .meta{color:#6b4210}
+.ep{position:relative;display:block;text-decoration:none;color:var(--ink);background:var(--card);border-radius:24px;padding:10px 10px 16px;box-shadow:0 7px 0 var(--line);transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.ep:hover{transform:translateY(-5px) rotate(-.6deg)}
+.thumb{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:#2c1a0c}
+.thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 45%;transition:transform .5s}.ep:hover .thumb img{transform:scale(1.04)}
+.badge{position:absolute;top:10px;left:10px;z-index:1;padding:4px 11px;border-radius:999px;font-weight:800;font-size:13px;background:var(--honey);color:#4a2a12;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.badge.soon{background:#fff;color:#6b3fa8}
+.ep h4{margin:14px 6px 2px;font-size:19px;line-height:1.15}
+.ep .meta{margin:0 6px;font-size:14px;color:var(--soft);font-weight:700}
+.ep .meta.cd{color:light-dark(#6e42a8,#c9a6f5)}
+.rb .thumb::after{content:"";position:absolute;inset:-20%;background:linear-gradient(105deg,transparent 35%,rgba(255,80,80,.28) 42%,rgba(255,200,60,.28) 46%,rgba(90,220,120,.28) 50%,rgba(70,160,255,.28) 54%,rgba(170,90,255,.28) 58%,transparent 65%);mix-blend-mode:screen;animation:sweep 4.5s ease-in-out infinite}
+@keyframes sweep{0%,30%{transform:translateX(-70%)}70%,100%{transform:translateX(70%)}}
+@media(max-width:720px){
+ .arrows{display:flex}
+ .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 calc(-1*max(5vw,18px));padding:4px max(5vw,18px) 14px;scroll-padding:0 max(5vw,18px);scrollbar-width:none}
+ .rail::-webkit-scrollbar{display:none}
+ .ep{flex:0 0 min(46vw,210px);scroll-snap-align:start}.ep h4{font-size:16px}.ep .meta{font-size:13px}}
+</style>
+    <div class="allh rv"><h3>All Shorts</h3><div class="arrows"><button type="button" id="prev" aria-label="Previous Shorts"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="next" aria-label="Next Shorts"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+    <div class="rail" id="rail" tabindex="0" aria-label="All Wimbleway Shorts">
+      <a class="ep rb rv" id="epRainbow" href="https://www.youtube.com/@Wimbleway" data-snd="sparkle" aria-label="Lumi Makes a Rainbow, coming Wednesday, December 9">
+        <div class="thumb"><span class="badge soon" id="rbBadge">Coming Wed</span><img src="img/short3-360.webp" srcset="img/short3-360.webp 360w, img/short3-720.webp 720w" sizes="(max-width:720px) 46vw, 340px" width="720" height="1280" loading="lazy" alt="Lumi the rabbit in the Wonder Room holding a glass of water that casts a rainbow on the floor"></div>
+        <h4>Lumi Makes a Rainbow!</h4><p class="meta" id="rbWhen">Wed, Dec 9 · 9:00 AM ET</p><p class="meta cd" id="cd"></p>
+      </a>
+      <a class="ep rv" id="epShadow" style="--d:.08s" href="https://youtube.com/shorts/5vnuXYzf8vI" data-click>
+        <div class="thumb"><span class="badge" id="shBadge">New</span><img src="img/short2-360.webp" srcset="img/short2-360.webp 360w, img/short2-720.webp 720w" sizes="(max-width:720px) 46vw, 340px" width="720" height="1280" loading="lazy" alt="Bumble the bear jumping for joy next to his shadow"></div>
+        <h4>Bumble Meets His Shadow!</h4><p class="meta">Bumble's Funny Moments · Dec 5</p>
+      </a>
+      <a class="ep rv" style="--d:.16s" href="https://youtube.com/shorts/v6lJzXTEE0Q" data-snd="pop">
+        <div class="thumb"><img src="img/short1-360.webp" srcset="img/short1-360.webp 360w, img/short1-720.webp 720w" sizes="(max-width:720px) 46vw, 340px" width="720" height="1280" loading="lazy" alt="Bumble the bear floating inside a giant rainbow soap bubble"></div>
+        <h4>Bumble's Giant Bubble</h4><p class="meta">Bumble's Funny Moments · Dec 3</p>
+      </a>
+      <a class="ep more rv" style="--d:.24s" href="https://www.youtube.com/@Wimbleway/shorts" data-click>
+        <span class="yc"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M8 5v14l11-7z"/></svg></span>
+        <h4>Every Short on YouTube</h4><p class="meta">@Wimbleway</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+.friends{position:relative}
+.friends .head{text-align:center;margin-bottom:clamp(24px,4vw,42px)}
+.friends .hint{display:inline-flex;align-items:center;gap:8px;margin-top:12px;color:var(--soft);font-weight:700;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,26px)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.f{position:relative;background:var(--card);border-radius:26px;padding:12px 12px 20px;box-shadow:0 8px 0 var(--line);text-align:center}
+.pic{display:block;position:relative;width:100%;padding:0;border:0;background:none;cursor:pointer;border-radius:22px;touch-action:manipulation}
+.pic img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px;border:5px solid var(--c);transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.pic:hover img{transform:scale(1.03) rotate(-1.5deg)}
+.f.hi .pic img{animation:boing .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes boing{0%{transform:scale(1)}25%{transform:scale(1.08,.9)}50%{transform:scale(.95,1.07) translateY(-8px)}75%{transform:scale(1.03,.98)}100%{transform:scale(1)}}
+.say{position:absolute;top:-10px;right:-4px;z-index:2;max-width:calc(100% + 4px);padding:7px 13px;border-radius:16px 16px 16px 4px;background:var(--ink);color:var(--bg);font-weight:800;font-size:15px;line-height:1.25;text-align:left;opacity:0;transform:scale(.5) translateY(8px);transform-origin:bottom left;pointer-events:none}
+.f.hi .say{animation:say 1.8s cubic-bezier(.3,1.6,.5,1)}
+@keyframes say{0%{opacity:0;transform:scale(.5) translateY(8px)}15%,80%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+.f h3{font-size:clamp(22px,2.6vw,28px);margin:14px 0 2px}
+.f .kind{font-weight:800;color:var(--cd);font-size:15px}
+.f p{margin:8px 4px 0;font-size:16px;color:var(--soft);line-height:1.45}
+.f .tag{display:inline-block;margin-top:12px;padding:5px 12px;border-radius:999px;background:var(--tg);color:#fff;font-weight:800;font-size:13px;line-height:1.3}
+@media(max-width:560px){.f{padding:8px 8px 16px;border-radius:22px}.pic img{border-width:4px;border-radius:16px}.f h3{font-size:21px;margin-top:10px}.f .kind{font-size:13.5px}.f p{font-size:14.5px}.f .tag{font-size:13px;padding:4px 10px}.say{font-size:13px;right:-2px}}
+</style>
+<section class="band friends" id="friends">
+  <div class="wrap">
+    <div class="head rv"><h2>Meet the friends</h2>
+      <p class="hint"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Tap a friend to say hi</p></div>
+    <div class="grid">
+      <article class="f rv" data-snd="finn" style="--c:#e8731c;--cd:light-dark(#b4500a,#ffa25c);--tg:#b4500a">
+        <span class="say">Come on, this way!</span>
+        <button class="pic" type="button" aria-label="Say hi to Finn"><img src="img/finn-240.webp" srcset="img/finn-240.webp 240w, img/finn-480.webp 480w" sizes="(max-width:900px) 44vw, 260px" width="480" height="480" loading="lazy" alt="Finn, an orange fox with a teal compass scarf, pointing ahead"></button>
+        <h3>Finn</h3><div class="kind">the curious fox</div>
+        <p>Finn follows the Wonder Compass wherever it points, and it always points somewhere new.</p>
+        <span class="tag">Finn's Mini Adventures</span>
+      </article>
+      <article class="f rv" data-snd="bumble" style="--d:.07s;--c:#d99a0b;--cd:light-dark(#8f5f00,#ffc94a);--tg:#8f5f00">
+        <span class="say">Hee hee!</span>
+        <button class="pic" type="button" aria-label="Say hi to Bumble"><img src="img/bumble-240.webp" srcset="img/bumble-240.webp 240w, img/bumble-480.webp 480w" sizes="(max-width:900px) 44vw, 260px" width="480" height="480" loading="lazy" alt="Bumble, a round brown bear in a golden-yellow vest with a bee badge, laughing"></button>
+        <h3>Bumble</h3><div class="kind">the funny bear</div>
+        <p>Big heart, big giggle, big ideas that don't always go to plan, which is half the fun.</p>
+        <span class="tag">Bumble's Funny Moments</span>
+      </article>
+      <article class="f rv" data-snd="lumi" style="--d:.14s;--c:#8a5cc2;--cd:light-dark(#6e42a8,#c9a6f5);--tg:#6e42a8">
+        <span class="say">Ooh, look!</span>
+        <button class="pic" type="button" aria-label="Say hi to Lumi"><img src="img/lumi-240.webp" srcset="img/lumi-240.webp 240w, img/lumi-480.webp 480w" sizes="(max-width:900px) 44vw, 260px" width="480" height="480" loading="lazy" alt="Lumi, a cream-colored rabbit wearing inventor goggles, smiling"></button>
+        <h3>Lumi</h3><div class="kind">the clever inventor</div>
+        <p>Lumi has a tool in every pocket and a question for every puzzle.</p>
+        <span class="tag">Lumi's Little Discoveries</span>
+      </article>
+      <article class="f rv" data-snd="toto" style="--d:.21s;--c:#2f8a4a;--cd:light-dark(#24733b,#7fd69a);--tg:#24733b">
+        <span class="say">Hmm… let's see.</span>
+        <button class="pic" type="button" aria-label="Say hi to Toto"><img src="img/toto-240.webp" srcset="img/toto-240.webp 240w, img/toto-480.webp 480w" sizes="(max-width:900px) 44vw, 260px" width="480" height="480" loading="lazy" alt="Toto, a green turtle with round glasses and a blue scarf, holding a book"></button>
+        <h3>Toto</h3><div class="kind">the thoughtful turtle</div>
+        <p>Toto takes his time, reads everything, and helps his friends think things through.</p>
+        <span class="tag">Toto's Little Lessons</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.gu{position:relative;background:var(--band)}
+.gu .wrap{max-width:1000px}.gu h2{margin-bottom:12px}
+.gu .lead{color:var(--soft);font-size:18px;max-width:62ch;margin:0 0 28px}
+.pr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:640px){.pr{grid-template-columns:minmax(0,1fr);gap:12px}}
+.pr>div{display:flex;gap:16px;align-items:flex-start;background:var(--card);border-radius:22px;padding:18px 20px;box-shadow:0 6px 0 var(--line)}
+.ic{flex:none;width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:light-dark(#e2f3f1,#163b3a);color:var(--teal)}
+.pr h3{font-size:19px;margin:2px 0 4px}.pr p{margin:0;font-size:16px;color:var(--soft)}
+.mfk{margin:22px 0 0;font-size:16px;color:var(--soft)}
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:28px;padding:20px 22px;border-radius:22px;border:3px dashed var(--honey-d);background:light-dark(rgba(255,255,255,.5),rgba(0,0,0,.15))}
+.contact p{margin:0;flex:1 1 260px}.contact strong{display:block;font-size:18px;overflow-wrap:anywhere;color:var(--ink)}
+.contact .btn{min-height:44px;font-size:15px;padding:10px 18px}
+@media(max-width:560px){.contact{padding:16px}.contact strong{font-size:clamp(14px,4.1vw,18px)}}
+</style>
+<section class="band gu" id="grown-ups">
+  <svg class="wave" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 20C200 40 380 42 560 26S900 0 1080 12s280 26 360 22V44H0z"/></svg>
+  <div class="wrap">
+    <h2 class="rv">For grown-ups</h2>
+    <p class="lead rv">We make Wimbleway for children aged 4 to 7, and for the parents and teachers who watch alongside them. Here is what we promise every episode.</p>
+    <div class="pr">
+      <div class="rv"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.5 3a8.5 8.5 0 1 0 6.4 13.9A7 7 0 0 1 14.5 3Z"/></svg></span><div><h3>Gentle pace</h3><p>Short stories with calm music and no flashing, shouting or overstimulation.</p></div></div>
+      <div class="rv" style="--d:.07s"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15 15l5.5 5.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg></span><div><h3>Real science</h3><p>The magic is make-believe, but the facts behind every discovery are real and accurate.</p></div></div>
+      <div class="rv" style="--d:.14s"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.3-9.2C1.4 8.4 3.6 5 7 5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.6 3.4 4.3 6.8C19.5 16.4 12 21 12 21Z"/></svg></span><div><h3>Happy endings</h3><p>Every story wraps up with a satisfying ending. No cliffhangers, no "watch more" pressure.</p></div></div>
+      <div class="rv" style="--d:.21s"><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3Z" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><div><h3>Made for everyone</h3><p>Little dialogue and big expressions, so children everywhere can follow along.</p></div></div>
+    </div>
+    <p class="mfk rv">Every Wimbleway video is marked Made for Kids on YouTube, which turns off comments and personalized ads.</p>
+    <div class="contact rv">
+      <p>Questions, ideas or partnerships? Write to us at<strong id="mail">wimbleway.productions@gmail.com</strong></p>
+      <a class="btn ghost" href="mailto:wimbleway.productions@gmail.com">Email us</a>
+      <button class="btn ghost" type="button" id="copy">Copy address</button>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--wood);color:#fff4dc;text-align:center;padding:40px max(5vw,18px) 44px}
+footer img{width:min(240px,64vw);height:auto;display:block;margin:0 auto 14px}
+footer p{margin:6px 0;font-size:15px;opacity:.92}footer a{color:#fff4dc;font-weight:700}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.pt{position:absolute;width:var(--z);height:var(--z);border-radius:50%;background:var(--k);animation:pt .7s cubic-bezier(.2,.7,.3,1) forwards}
+.pt.st{border-radius:2px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+@keyframes pt{from{transform:translate(-50%,-50%) scale(1);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.3);opacity:0}}
+.toast{position:fixed;left:50%;bottom:22px;z-index:60;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:800;font-size:15px;transition:.3s;pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1}
+</style>
+<footer>
+  <img src="img/logo-240.webp" srcset="img/logo-240.webp 1x, img/logo-480.webp 2x" width="240" height="80" loading="lazy" alt="Wimbleway — Little friends. Big discoveries.">
+  <p>This website uses no cookies, no tracking and collects no personal information.</p>
+  <p>© 2026 Wimbleway. All rights reserved. · <a href="https://www.youtube.com/@Wimbleway">YouTube</a></p>
+</footer>
+<div id="fx" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ---------- sound (off until the visitor turns it on) ---------- */
+const files={chime:'sfx/chime.mp3',wonder:'sfx/wonder.mp3',finn:'sfx/finn.mp3',bumble:'sfx/bumble.mp3',lumi:'sfx/lumi.mp3',toto:'sfx/toto.mp3',pop:'sfx/pop.mp3',boing:'sfx/boing.mp3'};
+const buf={};let on=false,ctx=null,loading=null;
+try{on=localStorage.getItem('ww-sound')==='on'}catch(e){}
+function ensure(){
+  if(ctx){if(ctx.state==='suspended')ctx.resume().catch(()=>{});return true}
+  try{ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return false}
+  loading=Promise.all(Object.entries(files).map(([k,u])=>fetch(u).then(r=>r.arrayBuffer()).then(a=>new Promise((ok,no)=>ctx.decodeAudioData(a,ok,no))).then(b=>{buf[k]=b}).catch(()=>{})));
+  return true}
+function tone(f,t0,d,type,v,f2){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(v||.15,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(g).connect(ctx.destination);o.start(t0);o.stop(t0+d+.05)}
+const synth={
+  sparkle(){const t=ctx.currentTime;[1568,1976,2349,2637,3136].forEach((f,i)=>tone(f,t+i*.06,.45,'sine',.06))},
+  finn(){const t=ctx.currentTime;[523,659,784,1047].forEach((f,i)=>tone(f,t+i*.085,.32,'triangle',.13))},
+  toto(){const t=ctx.currentTime;[392,330,294].forEach((f,i)=>tone(f,t+i*.3,.55,'sine',.2))},
+  click(){tone(700,ctx.currentTime,.09,'sine',.09,1200)},
+  chime(){const t=ctx.currentTime;[1047,1319,1568,2093].forEach((f,i)=>tone(f,t+i*.08,.7,'sine',.09))},
+  pop(){tone(520,ctx.currentTime,.08,'sine',.22,1500)},
+  boing(){tone(200,ctx.currentTime,.35,'sine',.2,520)},
+  bumble(){synth.boing()},lumi(){synth.sparkle()},wonder(){synth.chime()}};
+function play(name,vol){
+  if(!on||!ensure())return;
+  const b=buf[name];
+  try{if(b){const s=ctx.createBufferSource(),g=ctx.createGain();g.gain.value=vol||.8;s.buffer=b;s.connect(g).connect(ctx.destination);s.start()}else if(synth[name])synth[name]()}catch(e){}}
+const sb=$('#snd');
+function setSnd(v,save){on=v;sb.setAttribute('aria-pressed',String(v));sb.querySelector('.lbl').textContent=v?'Sound on':'Sound off';document.documentElement.classList.toggle('snd',v);if(save){try{localStorage.setItem('ww-sound',v?'on':'off')}catch(e){}}}
+setSnd(on,false);
+sb.addEventListener('click',()=>{setSnd(!on,true);if(on&&ensure()){const go=()=>play('chime',.6);Promise.race([loading,new Promise(r=>setTimeout(r,450))]).then(go)}toast(on?'Sound effects on':'Sound effects off')});
+document.addEventListener('pointerdown',()=>{if(on)ensure()},{once:true});
+
+/* ---------- particles + toast ---------- */
+const fx=$('#fx');
+function burst(x,y,colors,n,star){
+  if(calm)return;
+  for(let i=0;i<n;i++){const p=document.createElement('span'),a=Math.PI*2*i/n+Math.random()*.5,r=40+Math.random()*50;
+    p.className='pt'+(star?' st':'');p.style.cssText=`left:${x}px;top:${y}px;--z:${star?10+Math.random()*8:5+Math.random()*6}px;--k:${colors[i%colors.length]};--dx:${Math.cos(a)*r}px;--dy:${Math.sin(a)*r}px`;
+    fx.appendChild(p);setTimeout(()=>p.remove(),750)}}
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1600)}
+
+/* ---------- hero bubbles ---------- */
+const bw=$('#bubbles');
+const small=matchMedia('(max-width:700px)').matches;
+const B=[[8,64,13,0],[22,40,11,3],[37,52,15,6],[56,34,10,1.5],[68,58,14,4.5],[83,44,12,2],[93,30,10,7.5]];
+if(!calm){
+  bw.innerHTML=B.map(([x,s,t,w])=>`<button class="bub" type="button" tabindex="-1" style="--x:${x}%;--s:${small?Math.round(s*.6):s}px;--t:${t}s;--w:-${w}s"><i></i></button>`).join('');
+  bw.addEventListener('pointerdown',e=>{
+    const b=e.target.closest('.bub');if(!b||b.classList.contains('pop'))return;
+    const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,['#bfe8ff','#ffc3ea','#fff1a6','#ffffff'],10);play('pop',.7);
+    b.classList.add('pop');setTimeout(()=>{b.classList.remove('pop');b.style.animation='none';void b.offsetWidth;b.style.animation=''},380)});
+}
+
+/* ---------- sign easter egg ---------- */
+$('#sign').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();burst(e.clientX||r.left+r.width/2,e.clientY||r.top+r.height/2,['#f4b41a','#ffd970','#5cc9c4','#ffffff'],14,true);play('wonder',.9)});
+
+/* ---------- friends say hi ---------- */
+$$('.f .pic').forEach(b=>b.addEventListener('click',()=>{
+  const f=b.closest('.f');f.classList.remove('hi');void f.offsetWidth;f.classList.add('hi');play(f.dataset.snd,.85);
+  const r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height*.35,[getComputedStyle(f).getPropertyValue('--c').trim()||'#f4b41a','#ffffff','#f4b41a'],9,true)}));
+
+/* ---------- link sounds ---------- */
+$$('[data-click]').forEach(a=>a.addEventListener('click',()=>play('click')));
+$$('.ep[data-snd]').forEach(a=>a.addEventListener('click',()=>play(a.dataset.snd,.7)));
+
+/* ---------- scroll reveal ---------- */
+if(!calm&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+  $$('.rv').forEach(el=>io.observe(el));
+}else $$('.rv').forEach(el=>el.classList.add('in'));
+
+/* ---------- Shorts rail arrows ---------- */
+const rail=$('#rail');
+function step(d){const c=rail.querySelector('.ep');rail.scrollBy({left:d*((c?c.offsetWidth:200)+14),behavior:calm?'auto':'smooth'})}
+$('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+
+/* ---------- Lumi's Rainbow release (Wed Dec 9, 9:00 AM ET = 14:00 UTC) ---------- */
+const REL=Date.UTC(2026,11,9,14,0,0),RB='https://youtube.com/shorts/ga7gMhqzono';
+try{$('#rbWhen').textContent=new Date(REL).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){}
+function released(){
+  const ep=$('#epRainbow');ep.href=RB;ep.setAttribute('aria-label','Watch Lumi Makes a Rainbow on YouTube');
+  $('#rbBadge').textContent='New';$('#rbBadge').className='badge';$('#cd').textContent='';$('#rbWhen').textContent="Lumi's Little Discoveries · Dec 9";$('#shBadge').remove();
+  const F={'#fEye':'New Short · Out now','#fTitle':'Lumi Makes a Rainbow!','#ctaTitle':'Lumi Makes a Rainbow!',
+    '#fText':'Lumi sets a glass of water in the sunshine… and a little rainbow appears on the floor! She catches the colors on her paw, slides the glass to move the rainbow, and when Bumble wanders in, the colors land right on his tummy. One more glass makes two rainbows!',
+    '#fFact':"Sunlight looks white, but it's really a mix of colors. When light passes through water, each color bends a little differently, so the colors spread out into a rainbow."};
+  for(const k in F)$(k).textContent=F[k];
+  const im=$('#fImg');im.srcset='img/short3-360.webp 360w, img/short3-720.webp 720w';im.src='img/short3-360.webp';im.alt='Lumi the rabbit holding a glass of water that casts a rainbow on the floor';
+  $('#fLink').href=RB;$('#fLink').setAttribute('aria-label','Watch Lumi Makes a Rainbow on YouTube');$('#fBtn').href=RB}
+function tick(){
+  const ms=REL-Date.now();if(ms<=0){released();return false}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+  $('#cd').textContent=d>0?`Out in ${d} day${d>1?'s':''}, ${h} hr`:h>0?`Out in ${h} hr ${m} min`:`Out in ${Math.max(1,m)} min`;return true}
+if(tick()){const iv=setInterval(()=>{if(!tick())clearInterval(iv)},30000)}
+
+/* ---------- copy email ---------- */
+$('#copy').addEventListener('click',()=>{const t=$('#mail').textContent;
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>{toast('Email address copied');play('click')},()=>toast('Select the address above to copy it'))}else toast('Select the address above to copy it')});
+}
+</script>
+</body>
+</html>
