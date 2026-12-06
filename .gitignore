@@ -1,1 +1,10 @@
 .DS_Store
+# Language pages are generated on deploy by tools/build_i18n.py
+site/es/
+site/pt/
+site/fr/
+site/de/
+site/id/
+site/hi/
+site/ar/
+site/he/

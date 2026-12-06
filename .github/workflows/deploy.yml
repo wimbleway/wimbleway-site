@@ -21,6 +21,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
+      - name: Build the language pages (es, pt, fr, de, id, hi, ar, he)
+        run: python3 tools/build_i18n.py
+
       - name: Find the Cloudflare account and production branch
         id: cf
         env:

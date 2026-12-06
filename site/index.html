@@ -9,7 +9,19 @@
 <meta property="og:description" content="Gentle animated adventures for kids aged 4–7 with Finn, Bumble, Lumi and Toto. New Short: Bumble Meets His Shadow!">
 <meta property="og:image" content="https://wimbleway.com/img/og.jpg">
 <meta property="og:url" content="https://wimbleway.com/">
+<meta property="og:locale" content="en_US">
 <meta name="theme-color" content="#f4b41a">
+<link rel="canonical" href="https://wimbleway.com/">
+<link rel="alternate" hreflang="en" href="https://wimbleway.com/">
+<link rel="alternate" hreflang="es" href="https://wimbleway.com/es/">
+<link rel="alternate" hreflang="pt" href="https://wimbleway.com/pt/">
+<link rel="alternate" hreflang="fr" href="https://wimbleway.com/fr/">
+<link rel="alternate" hreflang="de" href="https://wimbleway.com/de/">
+<link rel="alternate" hreflang="id" href="https://wimbleway.com/id/">
+<link rel="alternate" hreflang="hi" href="https://wimbleway.com/hi/">
+<link rel="alternate" hreflang="ar" href="https://wimbleway.com/ar/">
+<link rel="alternate" hreflang="he" href="https://wimbleway.com/he/">
+<link rel="alternate" hreflang="x-default" href="https://wimbleway.com/">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
 <link rel="preload" as="image" href="img/hero-800.webp" imagesrcset="img/hero-800.webp 800w, img/hero-1400.webp 1400w, img/hero-2000.webp 2000w" imagesizes="100vw">
@@ -35,6 +47,13 @@ a{color:var(--teal)}img{max-width:100%;height:auto}.wrap{max-width:1180px;margin
 .btn.ghost{background:var(--card);color:var(--ink);box-shadow:0 6px 0 var(--line)}.btn.ghost:active{box-shadow:0 2px 0 var(--line)}
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}.js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+/* languages: menu, suggestion bar, right-to-left (Hebrew, Arabic) */
+.lang{position:relative;gap:6px}.lang select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}.lang:focus-within{outline:3px solid var(--teal);outline-offset:3px}
+@media(max-width:360px){.lang .code{display:none}}
+.langtip{position:relative;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;padding:8px 48px;background:#146564;color:#fff;font-weight:800;font-size:15px;text-align:center}.langtip[hidden]{display:none}
+.langtip a{color:#fff;background:rgba(255,255,255,.2);padding:6px 14px;border-radius:999px;text-decoration:none}.langtip button{position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font:inherit;font-size:20px;line-height:1;cursor:pointer}
+[dir=rtl] .bar .home{margin-right:0;margin-left:auto}[dir=rtl] .badge{left:auto;right:10px}[dir=rtl] .arrows svg{transform:scaleX(-1)}
+[dir=rtl] .say{right:auto;left:-4px;border-radius:16px 16px 4px 16px;text-align:right;transform-origin:bottom right}@media(max-width:560px){[dir=rtl] .say{left:-2px}}
 </style>
 </head>
 <body>
@@ -52,12 +71,14 @@ a{color:var(--teal)}img{max-width:100%;height:auto}.wrap{max-width:1180px;margin
 <header class="bar">
   <a class="home" href="#top" aria-label="Wimbleway home"><img src="img/logo-240.webp" srcset="img/logo-240.webp 1x, img/logo-480.webp 2x" width="240" height="80" alt="Wimbleway"></a>
   <nav aria-label="Sections"><a href="#shorts">Shorts</a><a href="#friends">Friends</a><a href="#coloring">Coloring</a><a href="#grown-ups">Grown-ups</a></nav>
+  <label class="ib lang" title="Language"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3Z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="code">EN</span><select id="lang" aria-label="Language"><option value="en" selected>English</option><option value="es">Español</option><option value="pt">Português</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="id">Bahasa Indonesia</option><option value="hi">हिन्दी</option><option value="ar">العربية</option><option value="he">עברית</option></select></label>
   <button class="ib" id="snd" type="button" aria-pressed="false" title="Turn sound effects on or off">
     <svg class="off" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6m0-6l-5 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
     <svg class="on" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
     <span class="lbl">Sound off</span></button>
   <a class="ib yt2" href="https://www.youtube.com/@Wimbleway" aria-label="Wimbleway on YouTube"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg><span class="lbl">YouTube</span></a>
 </header>
+<div class="langtip" id="langtip" hidden><span></span><a href="#"></a><button type="button" aria-label="Close">×</button></div>
 
 <style>
 .hero{position:relative;overflow:hidden;background:#2c1a0c;isolation:isolate}
@@ -90,7 +111,7 @@ a{color:var(--teal)}img{max-width:100%;height:auto}.wrap{max-width:1180px;margin
 .newpill{display:inline-flex;align-items:center;gap:8px}.newpill em{font-style:normal;background:var(--honey);color:#4a2a12;font-size:13px;padding:2px 9px;border-radius:999px}
 </style>
 <section class="band intro">
-  <h1 class="sign" id="sign" title="Tap me!">Ready, steady, <b>WONDER!</b></h1>
+  <h1 class="sign" id="sign" dir="ltr" title="Tap me!">Ready, steady, <b>WONDER!</b></h1>
   <p>Wimbleway is a cozy animated world for children aged 4 to 7. Four little friends explore Wimbleway Woods in short, funny stories, and every adventure ends with a real discovery about the world.</p>
   <div class="cta">
     <a class="btn yt" href="https://www.youtube.com/@Wimbleway" data-click>
@@ -189,7 +210,7 @@ a{color:var(--teal)}img{max-width:100%;height:auto}.wrap{max-width:1180px;margin
       </a>
       <a class="ep more rv" style="--d:.24s" href="https://www.youtube.com/@Wimbleway/shorts" data-click>
         <span class="yc"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M8 5v14l11-7z"/></svg></span>
-        <h4>Every Short on YouTube</h4><p class="meta">@Wimbleway</p>
+        <h4>Every Short on YouTube</h4><p class="meta" dir="ltr">@Wimbleway</p>
       </a>
     </div>
   </div>
@@ -334,7 +355,7 @@ a{color:var(--teal)}img{max-width:100%;height:auto}.wrap{max-width:1180px;margin
     </div>
     <p class="mfk rv">Every Wimbleway video is marked Made for Kids on YouTube, which turns off comments and personalized ads.</p>
     <div class="contact rv">
-      <p>Questions, ideas or partnerships? Write to us at<strong id="mail">wimbleway.productions@gmail.com</strong></p>
+      <p>Questions, ideas or partnerships? Write to us at<strong id="mail" dir="ltr">wimbleway.productions@gmail.com</strong></p>
       <a class="btn ghost" href="mailto:wimbleway.productions@gmail.com">Email us</a>
       <button class="btn ghost" type="button" id="copy">Copy address</button>
     </div>
@@ -360,12 +381,14 @@ footer p{margin:6px 0;font-size:15px;opacity:.92}footer a{color:#fff4dc;font-wei
 <div id="fx" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script type="application/json" id="i18n">{"lang": "en", "locale": "en-US", "soundOn": "Sound on", "soundOff": "Sound off", "soundOnTap": "Sound on · tap the speaker to turn it off", "fxOn": "Sound effects on", "fxOff": "Sound effects off", "copied": "Email address copied", "copyFail": "Select the address above to copy it", "outIn": "Out in {t}", "sep": ", ", "newBadge": "New", "rbWatch": "Watch Lumi Makes a Rainbow on YouTube", "rbMeta": "Lumi's Little Discoveries · Dec 9", "rbEye": "New Short · Out now", "rbTitle": "Lumi Makes a Rainbow!", "rbText": "Lumi sets a glass of water in the sunshine… and a little rainbow appears on the floor! She catches the colors on her paw, slides the glass to move the rainbow, and when Bumble wanders in, the colors land right on his tummy. One more glass makes two rainbows!", "rbFact": "Sunlight looks white, but it's really a mix of colors. When light passes through water, each color bends a little differently, so the colors spread out into a rainbow.", "rbAlt": "Lumi the rabbit holding a glass of water that casts a rainbow on the floor", "sug": {"es": ["Esta página también está en español", "Ver en español"], "pt": ["Esta página também está em português", "Ver em português"], "fr": ["Cette page existe aussi en français", "Voir en français"], "de": ["Diese Seite gibt es auch auf Deutsch", "Auf Deutsch ansehen"], "id": ["Halaman ini juga tersedia dalam Bahasa Indonesia", "Lihat dalam Bahasa Indonesia"], "hi": ["यह पेज हिन्दी में भी है", "हिन्दी में देखें"], "ar": ["هذه الصفحة متوفرة بالعربية أيضًا", "اعرضها بالعربية"], "he": ["האתר זמין גם בעברית", "לעברית"]}}</script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const L=JSON.parse($('#i18n').textContent),ROOT=document.documentElement.dataset.root||'',RTL=document.documentElement.dir==='rtl';
 /* ---------- sound (off until the visitor turns it on) ---------- */
-const files={chime:'sfx/chime.mp3',wonder:'sfx/wonder.mp3',finn:'sfx/finn.mp3',bumble:'sfx/bumble.mp3',lumi:'sfx/lumi.mp3',toto:'sfx/toto.mp3',pop:'sfx/pop.mp3',boing:'sfx/boing.mp3'};
+const files={};['chime','wonder','finn','bumble','lumi','toto','pop','boing'].forEach(k=>{files[k]=ROOT+'sfx/'+k+'.mp3'});
 const buf={};let on=false,ctx=null,loading=null;
 try{on=localStorage.getItem('ww-sound')==='on'}catch(e){}
 function ensure(){
@@ -388,12 +411,12 @@ function play(name,vol){
   if(!on||!ensure())return;
   const b=buf[name];
   try{if(b){const s=ctx.createBufferSource(),g=ctx.createGain();g.gain.value=vol||.8;s.buffer=b;s.connect(g).connect(ctx.destination);s.start()}else if(synth[name])synth[name]()}catch(e){}}
-function soundOnFromTap(){if(!on){setSnd(true,true);toast('Sound on · tap the speaker to turn it off')}}
+function soundOnFromTap(){if(!on){setSnd(true,true);toast(L.soundOnTap)}}
 function playReady(name,vol){if(!on||!ensure())return;if(buf[name]||!files[name]){play(name,vol);return}Promise.race([loading,new Promise(r=>setTimeout(r,800))]).then(()=>play(name,vol))}
 const sb=$('#snd');
-function setSnd(v,save){on=v;sb.setAttribute('aria-pressed',String(v));sb.querySelector('.lbl').textContent=v?'Sound on':'Sound off';document.documentElement.classList.toggle('snd',v);if(save){try{localStorage.setItem('ww-sound',v?'on':'off')}catch(e){}}}
+function setSnd(v,save){on=v;sb.setAttribute('aria-pressed',String(v));sb.querySelector('.lbl').textContent=v?L.soundOn:L.soundOff;document.documentElement.classList.toggle('snd',v);if(save){try{localStorage.setItem('ww-sound',v?'on':'off')}catch(e){}}}
 setSnd(on,false);
-sb.addEventListener('click',()=>{setSnd(!on,true);if(on&&ensure()){const go=()=>play('chime',.6);Promise.race([loading,new Promise(r=>setTimeout(r,450))]).then(go)}toast(on?'Sound effects on':'Sound effects off')});
+sb.addEventListener('click',()=>{setSnd(!on,true);if(on&&ensure()){const go=()=>play('chime',.6);Promise.race([loading,new Promise(r=>setTimeout(r,450))]).then(go)}toast(on?L.fxOn:L.fxOff)});
 document.addEventListener('pointerdown',()=>{if(on)ensure()},{once:true});
 
 /* ---------- particles + toast ---------- */
@@ -438,30 +461,40 @@ if(!calm&&'IntersectionObserver' in window){
 /* ---------- Shorts rail arrows ---------- */
 const rail=$('#rail');
 function step(d){const c=rail.querySelector('.ep');rail.scrollBy({left:d*((c?c.offsetWidth:200)+14),behavior:calm?'auto':'smooth'})}
-$('#prev').addEventListener('click',()=>step(-1));$('#next').addEventListener('click',()=>step(1));
+$('#prev').addEventListener('click',()=>step(RTL?1:-1));$('#next').addEventListener('click',()=>step(RTL?-1:1));
 rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
 
 /* ---------- Lumi's Rainbow release (Wed Dec 9, 9:00 AM ET = 14:00 UTC) ---------- */
 const REL=Date.UTC(2026,11,9,14,0,0),RB='https://youtube.com/shorts/ga7gMhqzono';
-try{$('#rbWhen').textContent=new Date(REL).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){}
+try{$('#rbWhen').textContent=new Date(REL).toLocaleString(L.locale,{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){}
 function released(){
-  const ep=$('#epRainbow');ep.href=RB;ep.setAttribute('aria-label','Watch Lumi Makes a Rainbow on YouTube');
-  $('#rbBadge').textContent='New';$('#rbBadge').className='badge';$('#cd').textContent='';$('#rbWhen').textContent="Lumi's Little Discoveries · Dec 9";$('#shBadge').remove();
-  const F={'#fEye':'New Short · Out now','#fTitle':'Lumi Makes a Rainbow!','#ctaTitle':'Lumi Makes a Rainbow!',
-    '#fText':'Lumi sets a glass of water in the sunshine… and a little rainbow appears on the floor! She catches the colors on her paw, slides the glass to move the rainbow, and when Bumble wanders in, the colors land right on his tummy. One more glass makes two rainbows!',
-    '#fFact':"Sunlight looks white, but it's really a mix of colors. When light passes through water, each color bends a little differently, so the colors spread out into a rainbow."};
+  const ep=$('#epRainbow');ep.href=RB;ep.setAttribute('aria-label',L.rbWatch);
+  $('#rbBadge').textContent=L.newBadge;$('#rbBadge').className='badge';$('#cd').textContent='';$('#rbWhen').textContent=L.rbMeta;$('#shBadge').remove();
+  const F={'#fEye':L.rbEye,'#fTitle':L.rbTitle,'#ctaTitle':L.rbTitle,'#fText':L.rbText,'#fFact':L.rbFact};
   for(const k in F)$(k).textContent=F[k];
-  const im=$('#fImg');im.srcset='img/short3-360.webp 360w, img/short3-720.webp 720w';im.src='img/short3-360.webp';im.alt='Lumi the rabbit holding a glass of water that casts a rainbow on the floor';
-  $('#fLink').href=RB;$('#fLink').setAttribute('aria-label','Watch Lumi Makes a Rainbow on YouTube');$('#fBtn').href=RB}
+  const im=$('#fImg');im.srcset=ROOT+'img/short3-360.webp 360w, '+ROOT+'img/short3-720.webp 720w';im.src=ROOT+'img/short3-360.webp';im.alt=L.rbAlt;
+  $('#fLink').href=RB;$('#fLink').setAttribute('aria-label',L.rbWatch);$('#fBtn').href=RB}
 function tick(){
   const ms=REL-Date.now();if(ms<=0){released();return false}
   const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
-  $('#cd').textContent=d>0?`Out in ${d} day${d>1?'s':''}, ${h} hr`:h>0?`Out in ${h} hr ${m} min`:`Out in ${Math.max(1,m)} min`;return true}
+  const u=(n,k)=>{try{return new Intl.NumberFormat(L.locale,{style:'unit',unit:k,unitDisplay:'long'}).format(n)}catch(e){return n+' '+k+(n===1?'':'s')}};
+  const parts=d>0?[u(d,'day'),u(h,'hour')]:h>0?[u(h,'hour'),u(m,'minute')]:[u(Math.max(1,m),'minute')];
+  $('#cd').textContent=L.outIn.replace('{t}',parts.join(L.sep));return true}
 if(tick()){const iv=setInterval(()=>{if(!tick())clearInterval(iv)},30000)}
 
 /* ---------- copy email ---------- */
 $('#copy').addEventListener('click',()=>{const t=$('#mail').textContent;
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>{toast('Email address copied');play('click')},()=>toast('Select the address above to copy it'))}else toast('Select the address above to copy it')});
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>{toast(L.copied);play('click')},()=>toast(L.copyFail))}else toast(L.copyFail)});
+
+/* ---------- languages ---------- */
+const sel=$('#lang');
+sel.addEventListener('change',()=>{const v=sel.value;try{localStorage.setItem('ww-lang',v)}catch(e){}location.href=ROOT+(v==='en'?'':v+'/')+'index.html'+location.hash});
+if(L.lang==='en'&&L.sug){let saved=null;try{saved=localStorage.getItem('ww-lang')}catch(e){}
+  const want=saved?null:(navigator.languages||[navigator.language]).map(x=>{const c=(x||'').slice(0,2).toLowerCase();return c==='iw'?'he':c==='in'?'id':c}).find(c=>c!=='en'&&L.sug[c]);
+  if(want){const tip=$('#langtip'),a=tip.querySelector('a');tip.lang=want;tip.dir=(want==='he'||want==='ar')?'rtl':'ltr';
+    tip.querySelector('span').textContent=L.sug[want][0];a.textContent=L.sug[want][1];a.href=want+'/index.html';tip.hidden=false;
+    a.addEventListener('click',()=>{try{localStorage.setItem('ww-lang',want)}catch(e){}});
+    tip.querySelector('button').addEventListener('click',()=>{tip.hidden=true;try{localStorage.setItem('ww-lang','en')}catch(e){}})}}
 }
 </script>
 </body>
