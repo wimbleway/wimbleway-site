@@ -34,11 +34,29 @@ jobs:
             exit 0
           fi
           api=https://api.cloudflare.com/client/v4
-          acct="${CF_ACCOUNT:-}"
-          if [ -z "$acct" ]; then
-            acct=$(curl -fsS -H "Authorization: Bearer $CF_TOKEN" "$api/accounts" | jq -r '.result[0].id')
+          cfget() { curl -sS -H "Authorization: Bearer $CF_TOKEN" "$api$1"; }
+          echo "Token check: $(cfget /user/tokens/verify | jq -c '{success, status: .result.status, errors: [.errors[]?.message]}')"
+          if [ -n "${CF_ACCOUNT:-}" ]; then
+            echo "::add-mask::$CF_ACCOUNT"
+            accts="$CF_ACCOUNT"
+          else
+            resp=$(cfget "/accounts?per_page=50")
+            accts=$(echo "$resp" | jq -r '.result[]?.id')
+            for a in $accts; do echo "::add-mask::$a"; done
+            echo "Accounts this token can reach: $(echo "$resp" | jq -r '.result | length') (errors: $(echo "$resp" | jq -c '[.errors[]?.message]'))"
           fi
-          branch=$(curl -fsS -H "Authorization: Bearer $CF_TOKEN" "$api/accounts/$acct/pages/projects/wimbleway" | jq -r '.result.production_branch // "main"')
+          acct=""; branch=""
+          for a in $accts; do
+            r=$(cfget "/accounts/$a/pages/projects/wimbleway")
+            if [ "$(echo "$r" | jq -r '.success')" = "true" ]; then
+              acct="$a"; branch=$(echo "$r" | jq -r '.result.production_branch // "main"'); break
+            fi
+            echo "No 'wimbleway' project in one account: $(echo "$r" | jq -c '[.errors[]?.message]')"
+          done
+          if [ -z "$acct" ]; then
+            echo "::error::Could not find the Pages project 'wimbleway' with this token. It needs Account > Cloudflare Pages > Edit on the Wimbleway account, or add the account ID as the CLOUDFLARE_ACCOUNT_ID secret."
+            exit 1
+          fi
           echo "account=$acct" >> "$GITHUB_OUTPUT"
           echo "branch=$branch" >> "$GITHUB_OUTPUT"
           echo "Deploying to project wimbleway, production branch: $branch"
