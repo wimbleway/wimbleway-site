@@ -15,4 +15,5 @@ Never commit the token itself to the repository.
 ## Notes
 - No cookies, tracking, forms or third-party fonts.
 - Sound is off until a visitor turns it on. Voice and sound files are in `site/sfx/`.
+- Coloring pages: print PDFs in `site/coloring/`, previews in `site/img/color-*.webp`.
 - "Lumi Makes a Rainbow!" switches itself from "Coming Wed" to "New" at Wed 9 Dec 2026, 14:00 UTC (`REL` in `site/index.html`).
