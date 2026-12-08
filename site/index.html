@@ -280,7 +280,8 @@ a{color:var(--teal)}img{max-width:100%;height:auto}.wrap{max-width:1180px;margin
 .desk .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;margin-bottom:clamp(22px,3vw,36px)}
 .desk .top p{margin:10px 0 0;font-size:18px;color:var(--soft);max-width:44ch}
 .btn.print{background:var(--honey);color:#4a2a12;box-shadow:0 6px 0 #b37a00}.btn.print:active{box-shadow:0 2px 0 #b37a00}
-.sheets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.sheets{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+@media(max-width:1000px){.sheets{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .sheet{display:block;text-decoration:none;color:var(--ink);text-align:center;border-radius:12px}
 .sheet img{display:block;width:100%;background:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(40,25,5,.18);transform:rotate(var(--r));transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .sheet:hover img{transform:rotate(0) scale(1.04)}
@@ -295,30 +296,34 @@ a{color:var(--teal)}img{max-width:100%;height:auto}.wrap{max-width:1180px;margin
       <div class="top rv">
         <div>
           <h2>Color with us!</h2>
-          <p>Five free pages to print and color, at home or in the classroom. Ask a grown-up to help you print.</p>
+          <p>Six free pages to print and color, at home or in the classroom. Ask a grown-up to help you print.</p>
         </div>
         <a class="btn print" href="coloring/wimbleway-coloring-pages.pdf" target="_blank" rel="noopener" data-click>
           <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 18H4v-7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v7h-3M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
-          Print all 5 pages</a>
+          Print all 6 pages</a>
       </div>
       <div class="sheets">
-        <a class="sheet rv" style="--d:0.00s;--r:-1.6deg" href="coloring/friends-coloring-page.pdf" target="_blank" rel="noopener" aria-label="The Wimbleway Friends: coloring page to print (PDF)" data-click>
+        <a class="sheet rv" style="--d:0.00s;--r:1.4deg" href="coloring/christmas-coloring-page.pdf" target="_blank" rel="noopener" aria-label="Bumble’s Christmas Ornament: coloring page to print (PDF)" data-click>
+          <img src="img/color-christmas-320.webp" srcset="img/color-christmas-320.webp 320w, img/color-christmas-640.webp 640w" sizes="(max-width:720px) 46vw, 210px" width="640" height="828" loading="lazy" alt="Coloring page: Bumble the bear hugging a giant ornament next to a Christmas tree">
+          <span>Bumble’s Christmas Ornament</span>
+        </a>
+        <a class="sheet rv" style="--d:0.06s;--r:-1.6deg" href="coloring/friends-coloring-page.pdf" target="_blank" rel="noopener" aria-label="The Wimbleway Friends: coloring page to print (PDF)" data-click>
           <img src="img/color-friends-320.webp" srcset="img/color-friends-320.webp 320w, img/color-friends-640.webp 640w" sizes="(max-width:720px) 46vw, 210px" width="640" height="828" loading="lazy" alt="Coloring page: Finn, Bumble, Lumi and Toto waving in front of their treehouse">
           <span>The Wimbleway Friends</span>
         </a>
-        <a class="sheet rv" style="--d:0.06s;--r:1.2deg" href="coloring/bumble-coloring-page.pdf" target="_blank" rel="noopener" aria-label="Bumble’s Bubble: coloring page to print (PDF)" data-click>
+        <a class="sheet rv" style="--d:0.12s;--r:1.2deg" href="coloring/bumble-coloring-page.pdf" target="_blank" rel="noopener" aria-label="Bumble’s Bubble: coloring page to print (PDF)" data-click>
           <img src="img/color-bumble-320.webp" srcset="img/color-bumble-320.webp 320w, img/color-bumble-640.webp 640w" sizes="(max-width:720px) 46vw, 210px" width="640" height="828" loading="lazy" alt="Coloring page: Bumble the bear floating inside a giant soap bubble">
           <span>Bumble’s Bubble</span>
         </a>
-        <a class="sheet rv" style="--d:0.12s;--r:-0.8deg" href="coloring/lumi-coloring-page.pdf" target="_blank" rel="noopener" aria-label="Lumi’s Rainbow: coloring page to print (PDF)" data-click>
+        <a class="sheet rv" style="--d:0.18s;--r:-0.8deg" href="coloring/lumi-coloring-page.pdf" target="_blank" rel="noopener" aria-label="Lumi’s Rainbow: coloring page to print (PDF)" data-click>
           <img src="img/color-lumi-320.webp" srcset="img/color-lumi-320.webp 320w, img/color-lumi-640.webp 640w" sizes="(max-width:720px) 46vw, 210px" width="640" height="828" loading="lazy" alt="Coloring page: Lumi the rabbit holding a glass of water in front of a big rainbow">
           <span>Lumi’s Rainbow</span>
         </a>
-        <a class="sheet rv" style="--d:0.18s;--r:1.5deg" href="coloring/finn-coloring-page.pdf" target="_blank" rel="noopener" aria-label="Finn’s Adventure: coloring page to print (PDF)" data-click>
+        <a class="sheet rv" style="--d:0.24s;--r:1.5deg" href="coloring/finn-coloring-page.pdf" target="_blank" rel="noopener" aria-label="Finn’s Adventure: coloring page to print (PDF)" data-click>
           <img src="img/color-finn-320.webp" srcset="img/color-finn-320.webp 320w, img/color-finn-640.webp 640w" sizes="(max-width:720px) 46vw, 210px" width="640" height="828" loading="lazy" alt="Coloring page: Finn the fox pointing the way along a forest path">
           <span>Finn’s Adventure</span>
         </a>
-        <a class="sheet rv" style="--d:0.24s;--r:-1.2deg" href="coloring/toto-coloring-page.pdf" target="_blank" rel="noopener" aria-label="Toto’s Story Time: coloring page to print (PDF)" data-click>
+        <a class="sheet rv" style="--d:0.30s;--r:-1.2deg" href="coloring/toto-coloring-page.pdf" target="_blank" rel="noopener" aria-label="Toto’s Story Time: coloring page to print (PDF)" data-click>
           <img src="img/color-toto-320.webp" srcset="img/color-toto-320.webp 320w, img/color-toto-640.webp 640w" sizes="(max-width:720px) 46vw, 210px" width="640" height="828" loading="lazy" alt="Coloring page: Toto the turtle waving with a picture book on his lap">
           <span>Toto’s Story Time</span>
         </a>
